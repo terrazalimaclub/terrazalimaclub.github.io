@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraza Lima Club · Carta</title>
+<meta name="description" content="Carta digital de Terraza Lima Club: cócteles y piqueos.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff;--ink:#1b2c58;--gold:#c5a253;--line:#d9d2c3}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  header{text-align:center;padding:20px 16px 14px}
+  header img{display:block;width:150px;height:auto;margin:0 auto}
+  h1{margin:0}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav .tabs{display:flex;max-width:620px;margin:0 auto}
+  nav a{flex:1;text-align:center;padding:16px 12px 14px;white-space:nowrap;text-decoration:none;
+        font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5d6885;border-bottom:2px solid transparent}
+  nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+  main{max-width:820px;margin:0 auto;padding:12px 0 28px}
+  section{display:none}
+  section.on{display:block}
+  #s-inicio{padding:34px 22px 10px;text-align:center}
+  #s-inicio p{font:500 11px/1.6 Inter,system-ui,sans-serif;letter-spacing:.3em;color:#5d6885;margin:0 0 22px}
+  #s-inicio a{display:block;margin:0 auto 14px;max-width:420px;padding:22px 12px;border:1px solid var(--gold);
+     text-decoration:none;color:var(--ink);font:600 22px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+  #s-inicio a:active{background:#f6f1e5}
+  main img{display:block;width:100%;height:auto;margin:0 auto 10px}
+  footer{text-align:center;padding:6px 0 26px;font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;color:#5d6885}
+</style>
+</head>
+<body>
+<header><h1><a href="#inicio" data-t="inicio"><img src="logo.png" alt="Terraza Lima Club" width="377" height="306"></a></h1></header>
+<nav><div class="tabs">
+  <a href="#cocteles" data-t="cocteles">Cócteles</a>
+  <a href="#piqueos" data-t="piqueos">Piqueos</a>
+</div></nav>
+<main>
+  <section id="s-inicio" class="on">
+    <p>ELIGE UNA CARTA</p>
+    <a href="#cocteles" data-t="cocteles">Cócteles</a>
+    <a href="#piqueos" data-t="piqueos">Piqueos</a>
+  </section>
+  <section id="s-cocteles"><img src="cocteles.jpg" alt="Lima Mixology Cocktails y coctelería clásica"></section>
+  <section id="s-piqueos"><img src="piqueos.jpg" alt="Piqueos y para compartir"></section>
+</main>
+<footer>TERRAZA LIMA CLUB</footer>
+<script>
+  var ids=["inicio","cocteles","piqueos"];
+  function show(){
+    var h=(location.hash||"").slice(1); if(ids.indexOf(h)<0) h="inicio";
+    ids.forEach(function(i){
+      document.getElementById("s-"+i).classList.toggle("on",i===h);
+      var a=document.querySelector('nav a[data-t="'+i+'"]'); if(!a) return;
+      if(i===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+  }
+  document.querySelectorAll("a[data-t]").forEach(function(a){
+    a.addEventListener("click",function(e){e.preventDefault();history.replaceState(null,"","#"+a.dataset.t);show();window.scrollTo(0,0);});
+  });
+  window.addEventListener("hashchange",show); show();
+</script>
+</body>
+</html>
